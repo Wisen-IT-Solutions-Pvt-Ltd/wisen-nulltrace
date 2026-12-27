@@ -1,0 +1,143 @@
+{
+  "name": "wisen-nulltrace",
+  "version": "0.1.0",
+  "description": "Lightweight JavaScript and TypeScript diagnostics for tracing the origins, propagation, and recovery of null and undefined values in instrumented code.",
+  "keywords": [
+    "null",
+    "undefined",
+    "nullish",
+    "null-tracing",
+    "undefined-tracing",
+    "javascript",
+    "ecmascript",
+    "typescript",
+    "debugging",
+    "diagnostics",
+    "root-cause-analysis",
+    "runtime-debugging",
+    "provenance",
+    "async-tracing",
+    "proxy",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "author": "Kannan Wisen (Kannan Subash) and Gym Prathap, Wisen IT Solutions",
+  "homepage": "https://www.javascripttrainingcourses.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-nulltrace.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Wisen-IT-Solutions-Pvt-Ltd/wisen-nulltrace/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./proxy": {
+      "import": {
+        "types": "./dist/proxy.d.ts",
+        "default": "./dist/proxy.js"
+      },
+      "require": {
+        "types": "./dist/proxy.d.cts",
+        "default": "./dist/proxy.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node.d.ts",
+        "default": "./dist/node.js"
+      },
+      "require": {
+        "types": "./dist/node.d.cts",
+        "default": "./dist/node.cjs"
+      }
+    },
+    "./console": {
+      "import": {
+        "types": "./dist/console.d.ts",
+        "default": "./dist/console.js"
+      },
+      "require": {
+        "types": "./dist/console.d.cts",
+        "default": "./dist/console.cjs"
+      }
+    },
+    "./tools": {
+      "import": {
+        "types": "./dist/tools.d.ts",
+        "default": "./dist/tools.js"
+      },
+      "require": {
+        "types": "./dist/tools.d.cts",
+        "default": "./dist/tools.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "proxy": [
+        "./dist/proxy.d.ts"
+      ],
+      "node": [
+        "./dist/node.d.ts"
+      ],
+      "console": [
+        "./dist/console.d.ts"
+      ],
+      "tools": [
+        "./dist/tools.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p src && tsc -p .",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node scripts/test.mjs",
+    "test:coverage": "node scripts/test.mjs --coverage",
+    "test:dist": "node scripts/smoke.mjs",
+    "size": "node scripts/size.mjs",
+    "package:check": "publint --strict && attw --pack . --profile node16",
+    "benchmark": "node --expose-gc benchmarks/run.mjs",
+    "validate": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run test:dist && npm run size && npm run package:check"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "fast-check": "^5.0.1",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "tsup": "^9.0.0",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
